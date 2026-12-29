@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#7A1F2B"
+font = "serif"
+
+[server]
+maxUploadSize = 10
