@@ -86,21 +86,19 @@ if pregunta := st.chat_input("Escribe tu idea o tu duda"):
         if archivo:
             contenidos[0].parts.insert(0, preparar(archivo))
         cliente = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-        with st.spinner("Pensando una pregunta..."):
-            respuesta = cliente.models.generate_content(
-                model=st.secrets.get("MODELO", "gemini-3.6-flash"),
-                contents=contenidos,
-                config=types.GenerateContentConfig(
-                    system_instruction=f"{INSTRUCCIONES}\nFoco actual: {modo}."
-                ),
-            )
-        texto = respuesta.text
+        flujo = cliente.models.generate_content_stream(
+            model=st.secrets.get("MODELO", "gemini-3.5-flash-lite"),
+            contents=contenidos,
+            config=types.GenerateContentConfig(
+                system_instruction=f"{INSTRUCCIONES}\nFoco actual: {modo}."
+            ),
+        )
+        with st.chat_message("assistant"):
+            texto = st.write_stream(parte.text or "" for parte in flujo)
         if not texto:
             raise ValueError("el modelo devolvió una respuesta vacía")
     except Exception as e:
         st.error(f"No se pudo obtener respuesta. Intenta de nuevo. Detalle: {e}")
         st.stop()
 
-    with st.chat_message("assistant"):
-        st.markdown(texto)
     st.session_state.mensajes = historial + [{"rol": "assistant", "texto": texto}]
