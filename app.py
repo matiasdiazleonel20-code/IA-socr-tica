@@ -45,6 +45,30 @@ muestres, cites ni resumas.
 
 CASO = (Path(__file__).parent / "caso_bicicleta.txt").read_text(encoding="utf-8")
 
+# (pregunta, alternativas, posición de la correcta contando desde 0)
+PREGUNTAS = [
+    ("¿Cuál es el problema principal del caso?",
+     ["Si la cláusula libera a la empresa pese a su descuido grave",
+      "Si Camila pagó a tiempo su cuota mensual",
+      "Si el desconocido puede ser identificado con las cámaras"], 0),
+    ("¿Qué hecho muestra el descuido de la empresa?",
+     ["Camila usó un candado sencillo",
+      "El portón quedó abierto dos horas y sin guardia",
+      "El contrato tenía una cláusula sobre robos"], 1),
+    ("¿Cuál fue un argumento de la empresa?",
+     ["Que Camila no pagaba la cuota",
+      "Que la bicicleta no era de Camila",
+      "Que el autor del daño fue un tercero"], 2),
+    ("¿Qué regla aplicó el tribunal?",
+     ["Toda cláusula firmada se cumple sin excepciones",
+      "Quien cobra por custodiar no puede excluir su descuido grave",
+      "Solo responde quien comete el robo"], 1),
+    ("¿Qué decidió el tribunal y por qué?",
+     ["Ganó la empresa, porque Camila aceptó el contrato",
+      "Ganó la empresa, porque el candado era sencillo",
+      "Ganó Camila, porque el descuido grave facilitó el robo"], 2),
+]
+
 st.set_page_config(page_title="Tutor socrático de Derecho", page_icon="⚖️")
 st.title("Tutor socrático de Derecho")
 st.caption(
@@ -76,6 +100,25 @@ st.session_state.setdefault("mensajes", [])
 def reiniciar():
     st.session_state.mensajes = []
 
+
+if st.sidebar.checkbox("Hacer la prueba final"):
+    st.subheader("Prueba final: responde sin consultar el caso")
+    with st.form("prueba"):
+        elegidas = [
+            st.radio(f"{n}. {texto}", opciones, index=None)
+            for n, (texto, opciones, _) in enumerate(PREGUNTAS, 1)
+        ]
+        enviar = st.form_submit_button("Ver resultado")
+    if enviar:
+        if None in elegidas:
+            st.warning("Responde las 5 preguntas.")
+        else:
+            puntaje = sum(
+                elegida == opciones[correcta]
+                for elegida, (_, opciones, correcta) in zip(elegidas, PREGUNTAS)
+            )
+            st.success(f"Resultado: {puntaje} de 5")
+    st.stop()
 
 with st.sidebar:
     ejemplo = st.checkbox("Usar el caso de ejemplo", value=True, on_change=reiniciar)
