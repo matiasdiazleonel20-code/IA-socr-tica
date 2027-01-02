@@ -1,0 +1,12 @@
+La bicicleta del estacionamiento
+(Caso ficticio, con una regla inventada para el ejercicio)
+
+Camila Rojas, estudiante, pagaba una cuota mensual a Estacionamientos Centro para guardar su bicicleta. El contrato decía: "La empresa no responde por robos o daños". El 3 de abril, Camila dejó su bicicleta en el lugar asignado, asegurada con candado. Al volver, ya no estaba. Las cámaras mostraron que el portón había quedado abierto durante dos horas y que el guardia no estaba en su puesto. Un desconocido entró, cortó el candado y se llevó la bicicleta.
+
+Camila demandó a la empresa y pidió el valor de la bicicleta. Sostuvo que pagaba precisamente para dejarla en un lugar vigilado y que la empresa incumplió al abandonar el control del acceso. Agregó que una cláusula no puede liberar a quien descuida gravemente su propia obligación.
+
+La empresa respondió que Camila aceptó el contrato, que este excluía los robos y que el autor del daño fue un tercero. Además, señaló que ella usó un candado sencillo.
+
+El tribunal aplicó la regla del reglamento local: quien cobra por custodiar un bien debe actuar con cuidado razonable, y no puede excluir su responsabilidad por un descuido grave propio.
+
+El tribunal dio la razón a Camila. Estimó que dejar el portón abierto y sin guardia durante dos horas fue un descuido grave que facilitó el robo. La intervención de un tercero no liberaba a la empresa, porque evitar ese ingreso era parte de su deber. El candado sencillo tampoco bastaba para excusarla, ya que ella había contratado un lugar con vigilancia. La empresa debió pagar el valor de la bicicleta.
